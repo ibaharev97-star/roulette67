@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рулетка 67</title>
+    <style>
+        body {
+            background: #0a0f1e;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            padding: 50px;
+        }
+        .number {
+            font-size: 80px;
+            font-weight: bold;
+            background: #000;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 1px solid #0f0;
+            margin: 20px;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        button:hover {
+            background: #0a0;
+        }
+        .history {
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎲 РУЛЕТКА 67 🎲</h1>
+    <div class="number" id="result">0</div>
+    <br>
+    <button onclick="spin()">КРУТИТЬ</button>
+    <button onclick="clearHistory()">ОЧИСТИТЬ</button>
+    <div class="history" id="history"></div>
+
+    <script>
+        function spin() {
+            let num = Math.floor(Math.random() * 100) + 1;
+            document.getElementById('result').innerHTML = num;
+            
+            let historyDiv = document.getElementById('history');
+            let message = 'Выпало: ' + num;
+            if (num === 67) {
+                message += ' — ЫЫЫЫЫЫЫ 67! ПОБЕДА!';
+            }
+            let p = document.createElement('p');
+            p.innerHTML = message;
+            historyDiv.appendChild(p);
+        }
+        
+        function clearHistory() {
+            document.getElementById('history').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
